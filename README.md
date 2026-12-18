@@ -4,7 +4,7 @@ A classic Pong arcade game built with **Python and Pygame**, featuring two paddl
 
 ## 🎮 Game Preview
 
-![Pong Game Demo](assets/pong-demo.gif)
+![Pong Game Demo](assets/pong-demo1.gif)
 
 *Gameplay demonstration.*
 
