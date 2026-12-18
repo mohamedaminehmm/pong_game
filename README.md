@@ -67,7 +67,6 @@ pong-project/
 │
 ├── pong_fixed.py
 ├── requirements.txt
-├── test_bot.py
 ├── NOTES.md
 ├── README.md
 │
@@ -103,7 +102,7 @@ The project includes a simplified bot-versus-bot simulation to evaluate opponent
 Run:
 
 ```bash
-python test_bot.py
+python pong.py
 ```
 
 The test simulates 500 rallies and checks whether the opponent successfully tracks and returns the ball.
