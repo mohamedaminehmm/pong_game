@@ -1,50 +1,30 @@
-Pong (Python and Pygame)
+# 🏓 Pong Game
 
-A single-file Pong game. You play the right paddle with the arrow keys against a computer-controlled opponent on the left. The first player to 5 points wins.
+A classic Pong game developed using **Python and Pygame**. This project recreates the traditional arcade experience with an AI-controlled opponent, ball physics, score tracking, countdowns, and a restart system.
 
-Features
+## 🎮 Gameplay Preview
 
-• Player paddle against an AI opponent.
-• The ball bounces off the top and bottom walls and off both paddles. After a paddle hit the ball is moved to the paddle's edge, so it cannot get stuck inside a paddle.
-• Score display and a 3-2-1 countdown before every serve, including the first one.
-• Game-over screen at 5 points, with restart on the R key.
-• Speeds and rules are constants at the top of pong.py.
+![Pong Game Demo](assets/pong-demo1.gif)
 
-Controls
+*Gameplay demonstration.*
 
-Key	Action
-Up arrow	Move paddle up
-Down arrow	Move paddle down
-R	Restart after a game ends
-Close the window	Quit
+## ✨ Features
 
-Run it
+- Classic Pong arcade gameplay.
+- AI-controlled opponent that tracks the ball's center.
+- Adjustable opponent speed and movement dead zone.
+- Ball movement and collision detection.
+- Ball bouncing against the top and bottom screen boundaries.
+- Automatic score tracking.
+- Countdown before the first serve and after each point.
+- Game-over screen when a player reaches 5 points.
+- Restart functionality without changing the original paddle positions.
 
-Requires Python 3 and pip. Tested with Python 3.12 and pygame 2.6.1.
+## 🧠 Opponent AI
 
-git clone https://github.com/mohamedaminehmm/pong_game.git
-cd pong_game
-python3 -m venv .venv
-source .venv/bin/activate        # on Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
-python pong.py
+The opponent uses the difference between the ball's center and the paddle's center to determine its movement.
 
-Settings
-
-These constants are at the top of pong.py:
-
-Constant	Value	Meaning
-WIN_SCORE	5	Points needed to win
-BALL_START_SPEED	7.25	Ball speed per frame on each axis
-PLAYER_SPEED	7	Player paddle speed per frame
-OPPONENT_SPEED	6.25	Maximum opponent paddle speed per frame
-OPPONENT_DEAD_ZONE	10	Pixels of difference the opponent ignores
-COUNTDOWN_SECONDS	2.1	Length of the countdown before a serve
-
-How the opponent works
-
-The opponent compares the center of the ball with the center of its own paddle. It does nothing inside a small dead zone and otherwise moves toward the ball, never faster than OPPONENT_SPEED.
-
+```python
 difference = ball.centery - opponent.centery
 
 if abs(difference) <= OPPONENT_DEAD_ZONE:
@@ -54,39 +34,104 @@ if difference > 0:
     opponent.centery += min(OPPONENT_SPEED, difference)
 else:
     opponent.centery -= min(OPPONENT_SPEED, -difference)
+```
 
-My first version compared the ball against the paddle's edges, which made the opponent trail the ball by about 85 px and miss it in a predictable way. Comparing centers fixed that.
+A dead zone prevents unnecessary small movements and helps the opponent follow the ball smoothly.
 
-Known limitations
+### AI Configuration
 
-• The opponent is easy to beat.
-• The ball always travels at the same 45-degree angle. The bounce does not depend on where the ball hits the paddle.
-• There is no sound, no menu and no automated test.
-• The game state lives in global variables, so it is not yet a reusable environment for training an AI agent.
+The opponent's behavior can be adjusted using:
 
-Roadmap
+```python
+OPPONENT_SPEED = 6.25
+OPPONENT_DEAD_ZONE = 10
+```
 
-• Bounce angle that depends on where the ball hits the paddle, and a ball that speeds up after each hit.
-• A fairer opponent (reaction delay and aim error), tuned with an automated bot-versus-bot balance test.
-• Sound effects.
-• A headless version with reset() and step(action) so a reinforcement-learning agent can learn to play.
-• Main menu and a local two-player mode.
+- **OPPONENT_SPEED:** Controls how quickly the opponent moves.
+- **OPPONENT_DEAD_ZONE:** Defines how close the paddle must be to the ball's center before it stops moving.
 
-Project structure
+## 🕹️ Controls
 
-pong_game/
-├── pong.py            # the game
-├── requirements.txt   # pygame
-├── cheatsheet.md      # project notes
-├── LICENSE
+| Key | Action |
+|---|---|
+| ↑ Up Arrow | Move player paddle up |
+| ↓ Down Arrow | Move player paddle down |
+| R | Restart after game over |
+| Close Window | Exit the game |
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+cd pong
+```
+
+### 2. Install Python dependencies
+
+Make sure Python is installed, then install Pygame:
+
+```bash
+python -m pip install pygame
+```
+
+### 3. Run the game
+
+```bash
+python pong.py
+```
+
+## 🛠️ Technologies Used
+
+- **Python** – Main programming language.
+- **Pygame** – Game development, graphics, animation, and keyboard input.
+- **Random** – Randomizes the ball's direction after each countdown.
+
+## 📂 Project Structure
+
+```text
+pong/
+│
+├── pong.py
 ├── README.md
+│
 └── assets/
-    └── pong-demo1.gif # demo used in this README
+    └── pong-demo.gif
+```
 
-Credits
+## 📐 Game Configuration
 
-The structure of the first version follows Clear Code's pygame Pong tutorial. Added or changed since then: score and win condition, countdown, restart, centered opponent AI with a dead zone, ball clamping at paddles and walls, constants, and a main() entry point.
+The game uses the following main settings:
 
-License
+| Setting | Value |
+|---|---:|
+| Screen width | 1280 pixels |
+| Screen height | 960 pixels |
+| Frame rate | 60 FPS |
+| Winning score | 5 points |
+| Ball size | 30 × 30 pixels |
+| Paddle size | 10 × 140 pixels |
+| Ball starting speed | 7.25 |
+| Player speed | 7 |
+| Opponent speed | 6.25 |
+| Opponent dead zone | 10 pixels |
+| Countdown duration | 2.1 seconds |
 
-MIT. See LICENSE.
+## 🎯 Future Improvements
+
+Some ideas for future development:
+
+- Add multiple difficulty levels.
+- Add sound effects and background music.
+- Implement predictive AI movement.
+- Add a main menu.
+- Add a two-player game mode.
+- Add more visual effects and animations.
+
+## 👨‍💻 About the Project
+
+This project was developed as a programming exercise to explore Python and game development using Pygame.
+
+It helped me practice game loops, keyboard event handling, collision detection, animation, game-state management, and basic AI movement.
+
